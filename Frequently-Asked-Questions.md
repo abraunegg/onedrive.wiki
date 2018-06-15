@@ -1,0 +1,54 @@
+## The client is slow when downloading / syncing
+Various websites express that Microsoft appears to be playing Web Browser funny business and prioritising end user experience around what sort of Web Browser is detected - for example: https://www.theregister.co.uk/2017/03/23/microsoft_onedrive_linux_slow/
+
+This client utilises the Curl libraries to perform it's actions, thus presents a specific User Agent to the Microsoft Services. Testing was performed when changing this user agent and significant differences were found:
+
+User Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; AS; rv:11.0) like Gecko
+
+**IE 11 User Agent - Download**
+```
+real    0m16.172s
+user    0m5.361s
+sys     0m0.787s
+Throughput ~= 2.48Mb/s
+```
+
+**IE 11 User Agent - Upload**
+```
+real    0m33.508s
+user    0m2.623s
+sys     0m0.223s
+Throughput ~= 1.19Mb/s
+```
+
+User-Agent: Phobos-std.net.curl/2.079 (libcurl/7.29.0)
+
+**Standard User Agent - Download**
+
+```
+real    0m17.260s
+user    0m4.988s
+sys     0m0.864s
+Throughput ~= 2.32Mb/s
+```
+
+**Standard User Agent - Upload**
+
+```
+real    0m33.286s
+user    0m2.680s
+sys     0m0.218s
+Throughput ~= 1.20Mb/s
+```
+
+## Syncing of Microsoft OneNote items
+
+When attempting to sync Microsoft OneNote items the following is logged:
+
+```
+This item type (OneNote Folder Name) is not supported
+```
+
+The syncing of OneNote items is not supported. The OneNote files on OneDrive are not really files, but rather links to get OneNote to load the corresponding Notebook. See https://docs.microsoft.com/en-us/onedrive/developer/rest-api/#working-with-onenote-notebooks for further details.
+
+As we can't sync them this is why the message is displayed rather than erroring out.
