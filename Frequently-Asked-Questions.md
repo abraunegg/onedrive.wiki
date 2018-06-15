@@ -52,3 +52,7 @@ This item type (OneNote Folder Name) is not supported
 The syncing of OneNote items is not supported. The OneNote files on OneDrive are not really files, but rather links to get OneNote to load the corresponding Notebook. See https://docs.microsoft.com/en-us/onedrive/developer/rest-api/#working-with-onenote-notebooks for further details.
 
 As we can't sync them this is why the message is displayed rather than erroring out.
+
+## Device platform Unknown used by the user is an unsupported device platform
+
+This error is generally presented when attempting to use the client with OneDrive Business Accounts where the Administrator has set restrictions on what platforms a client can access OneDrive from. This is not a bug and will not be fixed.
