@@ -56,3 +56,20 @@ As we can't sync them this is why the message is displayed rather than erroring 
 ## Device platform Unknown used by the user is an unsupported device platform
 
 This error is generally presented when attempting to use the client with OneDrive Business Accounts where the Administrator has set restrictions on what platforms a client can access OneDrive from. This is not a bug and will not be fixed.
+
+## Make command during installation encounters error 127 ##
+When attempting to compile the onedrive client you receive the following error:
+```
+~/onedrive$ make
+echo v1.1.2-15-g54fcb63 >version
+dmd -g -ofonedrive -O -L-lcurl -L-lsqlite3 -L-ldl -J. src/config.d src/itemdb.d src/log.d src/main.d src/monitor.d src/onedrive.d src/qxor.d src/selective.d src/sqlite.d src/sync.d src/upload.d src/util.d
+make: dmd: Command not found
+Makefile:34: recipe for target 'onedrive' failed
+make: *** [onedrive] Error 127
+```
+
+This is indicative of not activating dmd before compilation. To activate you need to perform the following:
+
+Run `source ~/dlang/dmd-2.080.1/activate` in your shell to use dmd-2.080.1.
+
+You then should be able to compile onedrive without issue. Once compiled, run `deactivate` to remove dmd from being active in your environment.
