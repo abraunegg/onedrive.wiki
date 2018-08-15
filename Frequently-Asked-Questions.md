@@ -95,4 +95,4 @@ This should tell you where every onedrive file / folder is so you can check agai
 
 Additionally, if you are running 'onedrive' via a service (init.d or systemd) ensure the service is stopped before performing the compilation & installation of the client.
 
-You also may need to ensure you remove any ~/.config/onedrive/items.* file, however as from v2.1.x, the database should be automatically upgraded to handle all of the applicable data.
+You also may need to ensure you remove any `~/.config/onedrive/items.*` file, however as from v2.1.x, the database should be automatically upgraded to handle all of the applicable data.
