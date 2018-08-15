@@ -94,3 +94,5 @@ To find where your 'onedrive' application versions are running from, either usin
 This should tell you where every onedrive file / folder is so you can check against where you think things should be & assist with you manually uninstalling the older version of the application.
 
 Additionally, if you are running 'onedrive' via a service (init.d or systemd) ensure the service is stopped before performing the compilation & installation of the client.
+
+You also may need to ensure you remove any ~/.config/onedrive/items.* file, however as from v2.1.x, the database should be automatically upgraded to handle all of the applicable data.
