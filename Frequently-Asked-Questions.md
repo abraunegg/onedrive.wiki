@@ -73,3 +73,24 @@ This is indicative of not activating dmd before compilation. To activate you nee
 Run `source ~/dlang/dmd-2.080.1/activate` in your shell to use dmd-2.080.1.
 
 You then should be able to compile onedrive without issue. Once compiled, run `deactivate` to remove dmd from being active in your environment.
+
+## The parent item is not in the local database ##
+After upgrading to this branch you may receive the following error:
+```
+Initializing the Synchronization Engine ...
+Syncing changes from OneDrive ...
+The parent item is not in the local database
+Syncing changes from OneDrive ...
+The parent item is not in the local database
+Syncing changes from OneDrive ...
+object.Exception@src/sync.d(1091): The parent item is not in the local database
+```
+This is indicative of the application you are running is actually still the 'skilion' version and exists somewhere in your default path, and your prior version has not been successfully uninstalled or removed. If you installed the version from a distribution package, you will need to uninstall that package before using the git version from this repository.
+
+To find where your 'onedrive' application versions are running from, either using sudo or as a root user:
+
+`find / | grep 'onedrive'`
+
+This should tell you where every onedrive file / folder is so you can check against where you think things should be & assist with you manually uninstalling the older version of the application.
+
+Additionally, if you are running 'onedrive' via a service (init.d or systemd) ensure the service is stopped before performing the compilation & installation of the client.
