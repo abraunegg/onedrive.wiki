@@ -8,7 +8,7 @@ cd onedrive
 make clean; make;
 sudo make install
 ```
-Install the application including any debug symbols generated.
+Install the application including any debug symbols generated. You may also need to install your Linux Kernel Debug Symbols as well.
 
 ## Performance data to collect
 ### CPU Information
