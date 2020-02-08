@@ -13,6 +13,7 @@ The best avenue's of action here are:
 * Ensure your OS is as up-to-date as possible
 * Get support from your OS vendor
 * Speak to your ISP or Help Desk for assistance
+* Generate a support ticket with Microsoft and provide the HTTPS Debug Log
 
 To assist with diagnosing this issue further, refer to the following:
 
