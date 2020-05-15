@@ -33,7 +33,7 @@ Error: linker exited with status 1
 make: *** [Makefile:100: onedrive] Error 1
 ```
 
-The error is that the linker cannot file either:
+The error is that the linker cannot find any of the required dependencies, even if they have been installed:
 * sqlite
 * curl
 
