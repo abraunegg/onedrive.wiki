@@ -12,4 +12,10 @@ onedrive --synchronize --verbose --verbose > debug_output.log 2>&1
 onedrive --monitor --verbose --verbose > debug_output.log 2>&1
 ```
 
-Once complete, archive and email debug_output.log to support@mynas.com.au
+#### Docker container example
+```
+docker container run -e ONEDRIVE_DEBUG=1 -v onedrive_conf:/onedrive/conf -v "${onedriveDir}:/onedrive/data" driveone/onedrive:latest
+```
+
+
+Once complete, archive and email debug_output.log or applicable debug log from Docker container to support@mynas.com.au
