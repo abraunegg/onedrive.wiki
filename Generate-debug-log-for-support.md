@@ -19,3 +19,5 @@ docker container run -e ONEDRIVE_DEBUG=1 -v onedrive_conf:/onedrive/conf -v "${o
 
 
 Once complete, archive and email debug_output.log or applicable debug log from Docker container to support@mynas.com.au
+
+If the resulting log archive file is >4Mb please can you provide a link to download the archive file.
