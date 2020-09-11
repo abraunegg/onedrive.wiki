@@ -1,4 +1,4 @@
-# OneDrive Client Multi-Configuration Assistance
+# OneDrive Client Multi Account Configuration Assistance
 The following information is written to assist folk who have multiple OneDrive accounts or SharePoint sites and wish to sync this data. This is an expansion on the [details](https://github.com/abraunegg/onedrive/blob/master/docs/USAGE.md#using-multiple-onedrive-accounts) within the usage document on this topic.
 
 Examples of multi-account / multi-configuration combinations are:
