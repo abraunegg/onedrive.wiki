@@ -96,3 +96,57 @@ This should tell you where every onedrive file / folder is so you can check agai
 Additionally, if you are running 'onedrive' via a service (init.d or systemd) ensure the service is stopped before performing the compilation & installation of the client.
 
 You also may need to ensure you remove any `~/.config/onedrive/items.*` file, however as from v2.1.x, the database should be automatically upgraded to handle all of the applicable data.
+
+## Cannot connect to Microsoft OneDrive Service - Network Connection Issue ##
+After installing the application, the application presents the following error:
+```
+Cannot connect to Microsoft OneDrive Service - Network Connection Issue
+
+ERROR: Microsoft OneDrive API returned an error with the following message:
+  Error Message:    Timeout was reached on handle 55B20994D1E0
+  Calling Function: testNetwork()
+
+Unable to reach Microsoft OneDrive API service, unable to initialize application
+```
+You most likely have a firewall blocking HTTPS / DNS requests or have slow DNS responses. The client cannot resolve or connect to the required services that it needs to use, to determine if the service is reachable.
+
+This is not a bug or issue with the client, but an issue with your Linux system, your local network, your local security policies.
+
+To diagnose your issue further, you can use:
+```
+curl -I --connect-timeout 5 --max-time 5 https://login.microsoftonline.com
+```
+If the site is reachable, something like the following will be returned:
+```
+HTTP/1.1 200 OK
+Cache-Control: no-store, no-cache
+Pragma: no-cache
+Content-Length: 149018
+Content-Type: text/html; charset=utf-8
+Expires: -1
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+Link: <https://aadcdn.msauth.net>; rel=preconnect; crossorigin
+Link: <https://aadcdn.msauth.net>; rel=dns-prefetch
+Link: <https://aadcdn.msftauth.net>; rel=dns-prefetch
+X-DNS-Prefetch-Control: on
+P3P: CP="DSP CUR OTPi IND OTRi ONL FIN"
+x-ms-request-id: 9e4014b7-d7ab-4b3c-b9e8-90cd15d30100
+x-ms-ests-server: 2.1.11397.10 - SEASLR1 ProdSlices
+Set-Cookie: fpc=Ag3BdGWv6h5Hhyj3iQ9XZ-4; expires=Thu, 11-Feb-2021 19:13:04 GMT; path=/; secure; HttpOnly; SameSite=None
+Set-Cookie: esctx=AQABAAAAAABeStGSRwwnTq2vHplZ9KL4ytg81iXsrrQ1yUHVGZXn5WvXq2FBtm_sC1rpeDQrfGMRmBdFwMUmqJZMJxx1mzRMGbZKwV9AF9E0r6j1RdCs2aum2Ery7qMcxpTuHQU7XOkLXZAKz8yQ9x_1JLWuXEmVS3ZzGOjYQjGcf6MoIvcnaR6AMpjfuOWs9qA6FrDR764gAA; domain=.login.microsoftonline.com; path=/; secure; HttpOnly; SameSite=None
+Set-Cookie: x-ms-gateway-slice=estsfd; path=/; secure; samesite=none; httponly
+Set-Cookie: stsservicecookie=estsfd; path=/; secure; samesite=none; httponly
+Date: Tue, 12 Jan 2021 19:13:04 GMT
+```
+
+If HTTPS is blocked, the curl response will be similar to the following:
+```
+curl: (7) Failed connect to login.microsoftonline.com:443; Operation now in progress
+```
+
+If DNS is blocked or has slow response, the curl response will be similar to the following:
+```
+curl: (6) Could not resolve host: login.microsoftonline.com; Unknown error
+```
+To resolve your issue, you need to fix your local environment so that the `curl` command executes successfully. Once this does, the OneDrive Client will operate normally.
