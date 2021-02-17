@@ -149,4 +149,9 @@ If DNS is blocked or has slow response, the curl response will be similar to the
 ```
 curl: (6) Could not resolve host: login.microsoftonline.com; Unknown error
 ```
-To resolve your issue, you need to fix your local environment so that the `curl` command executes successfully. Once this does, the OneDrive Client will operate normally.
+
+To resolve your 'onedrive' client network issue, you must fix your local environment so that the above `curl` command executes successfully. Once this does, the OneDrive Client will operate normally.
+
+To assist with resolving your DNS issue, utilise 'DNS Benchmark' to benchmark your DNS servers:
+
+https://www.grc.com/dns/benchmark.htm
