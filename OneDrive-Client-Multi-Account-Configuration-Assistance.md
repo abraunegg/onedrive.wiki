@@ -23,7 +23,7 @@ The key to achieving this is the following:
   * Example: `/usr/data/OneDrive-SharePointSiteName2`
 * Each unique configuration directory must contain a copy of the [config](https://raw.githubusercontent.com/abraunegg/onedrive/master/config) file
   * Each configuration file, must have the 'sync_dir' value updated. Refer to the following [example](https://github.com/abraunegg/onedrive/blob/master/docs/USAGE.md#sync_dir).
-  * For each SharePoint site configuration file, the 'drive_id' value must be updated. Refer to the following [document](hhttps://github.com/abraunegg/onedrive/commits/master/docs/SharePoint-Shared-Libraries.md).
+  * For each SharePoint site configuration file, the 'drive_id' value must be updated. Refer to the following [document](https://github.com/abraunegg/onedrive/commits/master/docs/SharePoint-Shared-Libraries.md).
 * Configure any other required options within the 'config' file, for example
   * 'skip_dir' option
   * 'skip_file' option
