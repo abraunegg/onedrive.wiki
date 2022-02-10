@@ -1,7 +1,7 @@
 # External Enhancements to the OneDrive Linux Client
 The following are external enhancements for the OneDrive Linux Client
 
-## OneDrive OneDrive Linux Client GUI
+## OneDrive Linux Client GUI
 Supports configuration management and sync visualisations
 
 **Solution:** https://github.com/bpozdena/OneDriveGUI
