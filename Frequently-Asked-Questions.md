@@ -115,8 +115,9 @@ This is not a bug or issue with the client, but an issue with your Linux system,
 To diagnose your issue further, you can use:
 ```
 curl -I --connect-timeout 5 --max-time 5 https://login.microsoftonline.com
+curl -I --connect-timeout 5 --max-time 5 https://graph.microsoft.com
 ```
-If the site is reachable, something like the following will be returned:
+If the site is login.microsoftonline.com reachable, something like the following will be returned:
 ```
 HTTP/1.1 200 OK
 Cache-Control: no-store, no-cache
