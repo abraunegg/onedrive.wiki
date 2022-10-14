@@ -11,6 +11,23 @@ sudo make install
 Install the application including any debug symbols generated. You may also need to install your Linux Kernel Debug Symbols as well.
 
 ## Performance data to collect
+### Client Function Performance data
+Run the client with the following option set in your 'config' file:
+```
+display_processing_time = "true"
+```
+This will print important performance related processing timings for each major function the application performs, which will help to drill down what function is potentially causing your performance concern.
+
+At the end of a sync cycle, also take note of the following data point:
+```
+Total number of OneDrive items processed: XXXXXXXX
+```
+Microsoft recommends storing no more that 300,000 files & folders in a single OneDrive account. If you are getting up towards this number, how and what you store on OneDrive needs to be looked at first.
+
+Secondly, if you are storing items close to this value online, it is going to take time to process this data when performing a full sync. OneDrive sends data to this client in ~200 item lots as a change set (this is hardcoded by Microsoft, there is zero way to change this). A change set will take approx 1-1.5 seconds for this client to process depending on how many items are present in the change set.
+
+**Example:** If you have 200k items on OneDrive, this means approx 1000 change set bundles will be sent to the client. Assuming 1.5 seconds to process each one = 1500 seconds = 25 minutes to process your online data.
+
 ### CPU Information
 ```
 cat /proc/cpuinfo
