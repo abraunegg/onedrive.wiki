@@ -28,6 +28,10 @@ Secondly, if you are storing items close to this value online, it is going to ta
 
 **Example:** If you have 200k items on OneDrive, this means approx 1000 change set bundles will be sent to the client. Assuming 1.5 seconds to process each one = 1500 seconds = 25 minutes to process your online data.
 
+You can adjust when a 'full scan' is performed by adjusting the following 'config' options:
+* [monitor_interval](https://github.com/abraunegg/onedrive/blob/master/docs/USAGE.md#monitor_interval)
+* [monitor_fullscan_frequency](https://github.com/abraunegg/onedrive/blob/master/docs/USAGE.md#monitor_fullscan_frequency)
+
 ### CPU Information
 ```
 cat /proc/cpuinfo
