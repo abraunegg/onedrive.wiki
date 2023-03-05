@@ -153,6 +153,13 @@ curl: (6) Could not resolve host: login.microsoftonline.com; Unknown error
 
 To resolve your 'onedrive' client network issue, you must fix your local environment so that the above `curl` command executes successfully. Once this does, the OneDrive Client will operate normally.
 
-To assist with resolving your DNS issue, utilise 'DNS Benchmark' to benchmark your DNS servers:
+To assist with resolving your slow DNS resolution issue, utilise 'DNS Benchmark' to benchmark your DNS servers:
 
 https://www.grc.com/dns/benchmark.htm
+
+You may also be experiencing this issue due to a misbehaving DNS Servers and/or Firewall that will only give one reply to a parallel A and AAAA request. This is most prevalent when your system is using IPv4 and IPv6 network address spaces. 
+
+This can be fixed by adding the following setting the following option in your /etc/resolv.conf:
+```
+options single-request
+```
