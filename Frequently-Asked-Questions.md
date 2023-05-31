@@ -7,9 +7,9 @@ This client runs through the following steps, regardless of mode of use (standal
 
 Post the 3rd step, when using `--synchronize`, the application will display `Sync with OneDrive is complete` and exit.
 
-Post the 3rd step, when using `--monitor`, the application will 'wait' according to the 'monitor_interval' value (default is 300 seconds) before looping back to the start again.
+Post the 3rd step, when using `--monitor`, the application will 'wait' according to the 'monitor_interval' value (default is 300 seconds) before looping back to the start again. It is during this wait time (before the application goes to check the OneDrive API /delta again) that the application will process any local realtime (add, change, delete) events as reported by inotify to your data, and will action this independently so that the changed local data is reflected online before the next online check is performed.
 
-The difference here is how and when the monitor mode performs the database integrity check. The database integrity check will be done at the following intervals:
+The difference here between the two modes is how and when the monitor mode performs the database integrity check. The database integrity check will be done at the following intervals:
 - On application startup when using `--monitor`
 - At least once per hour post completion of the cycle loop as governed by 'monitor_interval' and 'monitor_fullscan_frequency' when using the application defaults
 
