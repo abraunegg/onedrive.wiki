@@ -1,3 +1,25 @@
+## What is the operational process | How does this client work?
+This client runs through the following steps, regardless of mode of use (standalone or monitor):
+- Query OneDrive API for changed items by using the /delta API query
+  - Process each element that is responded by the OneDrive API, including processing new items, changes + deletions
+- Perform a database consistency check, to ensure that the data matches what is contained online. This can be a time intensive operation, and depending on how much data you have, can take a considerable amount of time to go through.
+- Perform a filesystem walk to upload differences and new files that are local and not stored online yet
+
+Post the 3rd step, when using `--synchronize`, the application will display `Sync with OneDrive is complete` and exit.
+
+Post the 3rd step, when using `--monitor`, the application will 'wait' according to the 'monitor_interval' value (default is 300 seconds) before looping back to the start again.
+
+The difference here is how and when the monitor mode performs the database integrity check. The database integrity check will be done at the following intervals:
+- On application startup when using `--monitor`
+- At least once per hour post completion of the cycle loop as governed by 'monitor_interval' and 'monitor_fullscan_frequency' when using the application defaults
+
+### Tips:
+- Keep 'monitor_interval' at 300 seconds or increase this to match your data rate of change on OneDrive. If your data is changing highly infrequently, increase this to 1800 or 3600 or higher. It is highly recommended to not select a value lower that 300 seconds.
+- Change 'monitor_fullscan_frequency' to align to checking your data integrity at least once per 12 or 24 hour period, based on what you set 'monitor_interval' to.
+
+Read https://github.com/abraunegg/onedrive/blob/master/docs/USAGE.md#monitor_fullscan_frequency for further details.
+
+
 ## The client is slow when downloading / syncing
 Various websites express that Microsoft appears to be playing Web Browser funny business and prioritising end user experience around what sort of Web Browser is detected - for example: https://www.theregister.co.uk/2017/03/23/microsoft_onedrive_linux_slow/
 
