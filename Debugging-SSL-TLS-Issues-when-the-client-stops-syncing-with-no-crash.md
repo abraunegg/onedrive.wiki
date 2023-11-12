@@ -7,7 +7,11 @@ This is indicative of the following:
 * Some sort of flaky Internet connection somewhere between you and the OneDrive service
 * Some sort of 'broken' HTTPS transparent inspection service inspecting your traffic somewhere between you and the OneDrive service
 
-Reference: https://github.com/curl/curl/issues/4409#issuecomment-555715213
+**Reference:** https://github.com/curl/curl/issues/4409#issuecomment-555715213
+
+**Further Reading:**
+* https://github.com/curl/curl/issues/4409
+* https://github.com/curl/curl/issues/4624
 
 The best avenue's of action here are:
 * Ensure your OS is as up-to-date as possible
@@ -15,6 +19,5 @@ The best avenue's of action here are:
 * Speak to your ISP or Help Desk for assistance
 * Generate a support ticket with Microsoft and provide the HTTPS Debug Log
 
-To assist with diagnosing this issue further, refer to the following:
+Additionally, to assist with diagnosing this issue further, please read: https://maulwuff.de/research/ssl-debugging.html
 
-https://maulwuff.de/research/ssl-debugging.html
