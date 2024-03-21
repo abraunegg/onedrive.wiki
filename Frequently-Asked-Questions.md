@@ -185,3 +185,22 @@ This can be fixed by adding the following setting the following option in your /
 ```
 options single-request
 ```
+
+## An internal database error occurred: disk I/O error ##
+When the application generates this message:
+```
+ERROR: An internal database error occurred: disk I/O error
+```
+What is happening is that you most like have 2 instances of the client attempting to run at the same time with the same configuration. This is _usually_ caused by:
+* Using an unsupported package installation (for example a Ubuntu PPA and/or Ubuntu Universe package) that will install an errant systemd service file.
+* Attempting to run the client manually whilst this errant systemd service file is running.
+
+The reason this error occurs is that one of the applications running has a lock on the database file needed for the application to operate.
+
+### How to solve this issue?
+1. Install the client correctly, and if using Ubuntu, follow the steps outlined here: https://github.com/abraunegg/onedrive/blob/master/docs/ubuntu-package-install.md
+2. Investigate all your systemd services and ensure that there is no errant systemd service running in the background.
+
+
+
+
