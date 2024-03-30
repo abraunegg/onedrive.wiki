@@ -186,21 +186,30 @@ This can be fixed by adding the following setting the following option in your /
 options single-request
 ```
 
-## An internal database error occurred: disk I/O error ##
-When the application generates this message:
+
+
+## Understanding the error: "An internal database error occurred: disk I/O error"
+
+When this error message is displayed by the application:
+
 ```
 ERROR: An internal database error occurred: disk I/O error
 ```
-What is happening is that you most like have 2 instances of the client attempting to run at the same time with the same configuration. This is _usually_ caused by:
-* Using an unsupported package installation (for example a Ubuntu PPA and/or Ubuntu Universe package) that will install an errant systemd service file.
-* Attempting to run the client manually whilst this errant systemd service file is running.
 
-The reason this error occurs is that one of the applications running has a lock on the database file needed for the application to operate.
+It typically indicates one of two potential issues:
 
-### How to solve this issue?
-1. Install the client correctly, and if using Ubuntu, follow the steps outlined here: https://github.com/abraunegg/onedrive/blob/master/docs/ubuntu-package-install.md
-2. Investigate all your systemd services and ensure that there is no errant systemd service running in the background.
+1. **Concurrent Instances of the OneDrive Client**: This scenario occurs when two instances of the OneDrive client are running simultaneously, leading to the database being overwritten by one of the instances. This issue frequently arises from the installation of unsupported packages, notably Ubuntu PPA or Ubuntu Universe packages. These not only inadvertently introduce conflicting systemd service files but also tend to install outdated versions of the client application, potentially leading to compatibility and performance issues.
 
+2. **Local Disk Issues**: This encompasses a range of disk-related problems, such as insufficient disk space, filesystem corruption, or inadequate permissions for the application configuration directory.
 
+### Resolving the Issue
 
+To address and rectify this error, follow the steps below:
 
+1. **Proper Installation of the Client**: Ensure the OneDrive client is installed correctly. For Ubuntu users, adhere to the installation guidelines provided [here](https://github.com/abraunegg/onedrive/blob/master/docs/ubuntu-package-install.md).
+
+2. **Systemd Service Audit**: Review all systemd services to identify and eliminate any rogue services that might be operating in the background.
+
+3. **Local Filesystem Check**: Examine your local filesystem for issues such as insufficient disk space, permission restrictions, or signs of filesystem corruption.
+
+By systematically addressing these areas, you can identify the root cause of the error and implement the appropriate solution to restore normal operation.
