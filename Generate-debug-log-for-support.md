@@ -4,17 +4,17 @@ To generate the debug log, use one of the following commands:
 
 #### Standalone mode
 ```
-onedrive --synchronize --verbose --verbose > debug_output.log 2>&1
+onedrive --sync --verbose --verbose --resync --resync-auth > debug_output.log 2>&1
 ```
 
 #### Monitor mode
 ```
-onedrive --monitor --verbose --verbose > debug_output.log 2>&1
+onedrive --monitor --verbose --verbose --resync --resync-auth > debug_output.log 2>&1
 ```
 
 #### Docker container example
 ```
-docker container run -e ONEDRIVE_DEBUG=1 -v onedrive_conf:/onedrive/conf -v "${onedriveDir}:/onedrive/data" driveone/onedrive:latest
+docker container run -e ONEDRIVE_DEBUG=1 -e ONEDRIVE_RESYNC=1 -v onedrive_conf:/onedrive/conf -v "${onedriveDir}:/onedrive/data" driveone/onedrive:latest
 ```
 
 
