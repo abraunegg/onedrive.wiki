@@ -1,6 +1,6 @@
-In some cases it may be necessary to generate system performance data to assist further with analysing what is occuring. Use the following details to generate the performance details:
+In some cases it may be necessary to generate system performance data to assist further with analysing what is occurring. Use the following details to generate the performance details:
 ## Prerequisite
-Rebuild your client to support debug symbols:
+Build your client from 'master' and enable support debug symbols:
 ```
 git clone https://github.com/abraunegg/onedrive.git
 cd onedrive
@@ -11,26 +11,68 @@ sudo make install
 Install the application including any debug symbols generated. You may also need to install your Linux Kernel Debug Symbols as well.
 
 ## Performance data to collect
-### Client Function Performance data
-Run the client with the following option set in your 'config' file:
-```
-display_processing_time = "true"
-```
-This will print important performance related processing timings for each major function the application performs, which will help to drill down what function is potentially causing your performance concern.
 
-At the end of a sync cycle, also take note of the following data point:
+### Number of Online Objects
+Firstly, perform a `--resync` of your data.
+
+During the sync cycle, take note of the following data point:
 ```
-Total number of OneDrive items processed: XXXXXXXX
+Processing XXXXXX applicable JSON items received from Microsoft OneDrive
 ```
 Microsoft recommends storing no more that 300,000 files & folders in a single OneDrive account. If you are getting up towards this number, how and what you store on OneDrive needs to be looked at first.
 
 Secondly, if you are storing items close to this value online, it is going to take time to process this data when performing a full sync. OneDrive sends data to this client in ~200 item lots as a change set (this is hardcoded by Microsoft, there is zero way to change this). A change set will take approx 1-1.5 seconds for this client to process depending on how many items are present in the change set.
 
-**Example:** If you have 200k items on OneDrive, this means approx 1000 change set bundles will be sent to the client. Assuming 1.5 seconds to process each one = 1500 seconds = 25 minutes to process your online data.
+**Example:** If you have 200K items on OneDrive, this means approx 1000 change set bundles will be sent to the client. Assuming 1.5 seconds to process each one = 1500 seconds = potentially 25 minutes to process your online data.
 
-You can adjust when a 'full scan' is performed by adjusting the following 'config' options:
-* [monitor_interval](https://github.com/abraunegg/onedrive/blob/master/docs/USAGE.md#monitor_interval)
-* [monitor_fullscan_frequency](https://github.com/abraunegg/onedrive/blob/master/docs/USAGE.md#monitor_fullscan_frequency)
+The *actual* processing time per JSON item received from Microsoft OneDrive for your system is displayed in the application debug logs.
+
+To create an application debug log please read: https://github.com/abraunegg/onedrive/wiki/Generate-debug-log-for-support
+
+### Client Function Performance Data
+Run the client with the following option set in your 'config' file:
+```
+display_processing_time = "true"
+```
+
+This will print important performance related processing timings for each major function the application performs, which will help to drill down what function is potentially causing your performance concern.
+
+When this option is set, to obtain this functional performance information, you *must* run the client in debug mode (`--verbose --verbose`) otherwise zero functional level performance data will be displayed.
+
+An example of this output is below:
+```
+[alex@onedrive-client-dev]$ ./onedrive -s -v -v --resync --resync-auth | grep 'Application Function' 
+DEBUG: [BDrTb27fRL4Hhakv] Application Function 'syncEngine.initialise()' Started
+DEBUG: [tZnOohqezNIpv0P3] Application Function 'syncEngine.getDefaultDriveDetails()' Started
+DEBUG: [Sc7GWeOR5KwVosJI] Application Function 'syncEngine.addOrUpdateOneDriveOnlineDetails()' Started
+DEBUG: [jNOC40cweH61VbhM] Application Function 'syncEngine.getRemainingFreeSpaceOnline()' Started
+DEBUG: [jNOC40cweH61VbhM] Application Function 'syncEngine.getRemainingFreeSpaceOnline()' Processing Time = 0.3150 Seconds
+DEBUG: [Sc7GWeOR5KwVosJI] Application Function 'syncEngine.addOrUpdateOneDriveOnlineDetails()' Processing Time = 0.3160 Seconds
+DEBUG: [tZnOohqezNIpv0P3] Application Function 'syncEngine.getDefaultDriveDetails()' Processing Time = 2.0030 Seconds
+DEBUG: [C6BXTLv2oiumhY7G] Application Function 'syncEngine.getDefaultRootDetails()' Started
+DEBUG: [RFkD9PqviOHrVhbf] Application Function 'syncEngine.saveItem()' Started
+DEBUG: [pdJNSgqbrBwaQKPh] Application Function 'syncEngine.makeItem()' Started
+DEBUG: [pdJNSgqbrBwaQKPh] Application Function 'syncEngine.makeItem()' Processing Time = 0.0000 Seconds
+DEBUG: [RFkD9PqviOHrVhbf] Application Function 'syncEngine.saveItem()' Processing Time = 0.0030 Seconds
+DEBUG: [C6BXTLv2oiumhY7G] Application Function 'syncEngine.getDefaultRootDetails()' Processing Time = 0.8590 Seconds
+DEBUG: [BDrTb27fRL4Hhakv] Application Function 'syncEngine.initialise()' Processing Time = 2.8630 Seconds
+DEBUG: [zh5IKgSdC3mGA9tB] Application Function 'syncEngine.clearInterruptedSessionUploads()' Started
+DEBUG: [zh5IKgSdC3mGA9tB] Application Function 'syncEngine.clearInterruptedSessionUploads()' Processing Time = 0.0000 Seconds
+DEBUG: [NUp58MquoOglLh3A] Application Function 'syncEngine.syncOneDriveAccountToLocalDisk()' Started
+DEBUG: [9dFaE5YfiWOmtLQX] Application Function 'syncEngine.fetchOneDriveDeltaAPIResponse()' Started
+DEBUG: [Qh7MJlrpBTau8dqs] Application Function 'syncEngine.getDeltaLinkFromCache()' Started
+DEBUG: [Qh7MJlrpBTau8dqs] Application Function 'syncEngine.getDeltaLinkFromCache()' Processing Time = 0.0000 Seconds
+DEBUG: [BuF6pRAxzflsT9dj] Application Function 'syncEngine.getDeltaChangesByItemId()' Started
+DEBUG: [BuF6pRAxzflsT9dj] Application Function 'syncEngine.getDeltaChangesByItemId()' Processing Time = 0.8770 Seconds
+DEBUG: [BfMLWAyY5RIcNZtk] Application Function 'syncEngine.processDeltaJSONItem()' Started
+....
+```
+
+
+
+
+
+
 
 ### CPU Information
 ```
@@ -51,7 +93,7 @@ Run for at least ~30 minutes:
 iostat -dx 2
 ```
 ### Generate an strace
-Run `strace` on the application as it is running:
+Run `strace` on the application as it is running in verbose debug mode (see above) with 'display_processing_time' enabled:
 * `ps -AL |grep process_name`
 * `strace -c -p <PID>`
 
@@ -87,7 +129,7 @@ strace: Process 16753 attached
 100.00    0.003923                   350         1 total
 ```
 ### Generate system performance profile
-Run `perf` on the application as it is running:
+Run `perf` on the application as it is running in verbose debug mode (see above) with 'display_processing_time' enabled:
 * `ps -AL |grep process_name`
 * `perf top --call-graph dwarf --pid <PID>`
 
