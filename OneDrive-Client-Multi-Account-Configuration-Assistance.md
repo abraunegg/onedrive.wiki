@@ -1,5 +1,5 @@
 # OneDrive Client Multi Account Configuration Assistance
-The following information is written to assist folk who have multiple OneDrive accounts or SharePoint sites and wish to sync this data. This is an expansion on the [details](https://github.com/abraunegg/onedrive/blob/master/docs/USAGE.md#using-multiple-onedrive-accounts) within the usage document on this topic.
+The following information is written to assist folk who have multiple OneDrive accounts or SharePoint sites and wish to sync this data. This is an expansion on the [details](https://github.com/abraunegg/onedrive/blob/master/docs/advanced-usage.md#configuring-the-client-to-use-multiple-onedrive-accounts--configurations) within the usage document on this topic.
 
 Examples of multi-account / multi-configuration combinations are:
 * 2 x OneDrive Personal Accounts
@@ -22,8 +22,8 @@ The key to achieving this is the following:
   * Example: `/usr/data/OneDrive-SharePointSiteName1`
   * Example: `/usr/data/OneDrive-SharePointSiteName2`
 * Each unique configuration directory must contain a copy of the [config](https://raw.githubusercontent.com/abraunegg/onedrive/master/config) file
-  * Each configuration file, must have the 'sync_dir' value updated. Refer to the following [example](https://github.com/abraunegg/onedrive/blob/master/docs/USAGE.md#sync_dir).
-  * For each SharePoint site configuration file, the 'drive_id' value must be updated. Refer to the following [document](https://github.com/abraunegg/onedrive/commits/master/docs/SharePoint-Shared-Libraries.md).
+  * Each configuration file, must have the 'sync_dir' value updated. Refer to the following [example](https://github.com/abraunegg/onedrive/blob/master/docs/application-config-options.md#sync_dir).
+  * For each SharePoint site configuration file, the 'drive_id' value must be updated. Refer to the following [document](https://github.com/abraunegg/onedrive/blob/master/docs/sharepoint-libraries.md).
 * Configure any other required options within the 'config' file, for example
   * 'skip_dir' option
   * 'skip_file' option
@@ -57,7 +57,7 @@ Once the client is correctly configured, test the configuration using the unique
 ## Automating Client Operation
 To enable automatic client operation, for each of the individual accounts configured, each account must have it's own unique systemd service file, and that systemd file updated with the correct `confdir` parameter.
 
-Refer to the [following](https://github.com/abraunegg/onedrive/blob/master/docs/USAGE.md#automatic-syncing-of-both-onedrive-accounts) within the usage document in regards to configuring the systemd files.
+Refer to the [following](https://github.com/abraunegg/onedrive/blob/master/docs/usage.md#how-to-initiate-the-client-as-a-background-service) within the usage document in regards to configuring the systemd files.
 
 ## Linking back to ~/OneDrive
 In some cases, it might be desirable, to have all the multi account data visible under your home directory 'OneDrive' folder. The simplest solution here is to create a symbolic link to the source data:
