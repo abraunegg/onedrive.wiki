@@ -68,8 +68,11 @@ DEBUG: [BfMLWAyY5RIcNZtk] Application Function 'syncEngine.processDeltaJSONItem(
 ....
 ```
 
+With 'display_processing_time' enabled, to capture the performance log to a file please use the following:
 
-
+```
+./onedrive --sync --verbose --verbose --resync --resync-auth > debug_output.log 2>&1
+```
 
 
 
