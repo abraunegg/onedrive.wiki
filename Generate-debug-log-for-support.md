@@ -25,7 +25,7 @@ Post generating the debug log, ensure you remove 'monitor_max_loop' from your co
 
 #### Docker container example
 ```
-docker container run -e ONEDRIVE_DEBUG=1 -e ONEDRIVE_RESYNC=1 -v onedrive_conf:/onedrive/conf -v "${onedriveDir}:/onedrive/data" driveone/onedrive:latest
+docker container run -e ONEDRIVE_DEBUG=1 -e ONEDRIVE_RESYNC=1 -v onedrive_conf:/onedrive/conf -v "${onedriveDir}:/onedrive/data" driveone/onedrive:edge
 ```
 
 
