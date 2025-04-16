@@ -17,7 +17,10 @@ The difference here between the two modes is how and when the monitor mode perfo
 - Keep 'monitor_interval' at 300 seconds or increase this to match your data rate of change on OneDrive. If your data is changing highly infrequently, increase this to 1800 or 3600 or higher. It is highly recommended to not select a value lower that 300 seconds.
 - Change 'monitor_fullscan_frequency' to align to checking your data integrity at least once per 12 or 24 hour period, based on what you set 'monitor_interval' to.
 
-Read https://github.com/abraunegg/onedrive/blob/master/docs/USAGE.md#monitor_fullscan_frequency for further details.
+For further details please read:
+* https://github.com/abraunegg/onedrive/blob/master/docs/client-architecture.md
+* https://github.com/abraunegg/onedrive/blob/master/docs/application-config-options.md#monitor_interval
+* https://github.com/abraunegg/onedrive/blob/master/docs/application-config-options.md#monitor_fullscan_frequency
 
 
 ## The client is slow when downloading / syncing
