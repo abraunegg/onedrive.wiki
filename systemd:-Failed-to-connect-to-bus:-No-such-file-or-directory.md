@@ -1,4 +1,4 @@
-On Ubuntu and Debian systems, if you attempt to enable the systemd 'onedrive' service as the 'root' user as per [these instructions](https://github.com/abraunegg/onedrive/blob/master/docs/USAGE.md#onedrive-service-running-as-root-user) this may fail with the following error:
+On Ubuntu and Debian systems, if you attempt to enable the systemd 'onedrive' service as the 'root' user as per [these instructions](https://github.com/abraunegg/onedrive/blob/master/docs/usage.md#onedrive-service-running-as-root-user-via-systemd-arch-ubuntu-debian-opensuse-fedora) this may fail with the following error:
 ```
 Failed to connect to bus: No such file or directory
 ```
